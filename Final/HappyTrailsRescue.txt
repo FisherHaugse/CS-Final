@@ -1,0 +1,34 @@
+===================Happy Trails Rescue ===================
+
+Rescue name: Happy Trails Rescue 
+Max number of animals: 5
+Current number of animals: 4
+
+Name: Luna
+Speices: Dog
+Weight: 20.0
+Weight Catagory: Medium
+Daily Food Amount: 1.5
+Weekly Food Amount: 10.5
+-----------------------------
+Name: Pip
+Speices: Bird
+Weight: 0.8
+Weight Catagory: Small
+Daily Food Amount: 0.1
+Weekly Food Amount: 0.7000000000000001
+-----------------------------
+Name: Rex
+Speices: Dog
+Weight: 100.0
+Weight Catagory: Extra Large
+Daily Food Amount: 3.0
+Weekly Food Amount: 21.0
+-----------------------------
+Name: Bella
+Speices: Cat
+Weight: 8.0
+Weight Catagory: Small
+Daily Food Amount: 0.6
+Weekly Food Amount: 4.2
+-----------------------------

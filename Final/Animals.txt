@@ -1,7 +1,7 @@
-===================name===================
+===================Happy Trails Rescue ===================
 
-Rescue name: name
-Max number of animals: 12
+Rescue name: Happy Trails Rescue 
+Max number of animals: 5
 Current number of animals: 4
 
 Name: Luna
