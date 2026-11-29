@@ -3,9 +3,15 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.Scanner;
-
+/**
+ * Man class that sets up and runs the different parts of the program
+ */
 public class AnimalRescueCenterProject 
 {
+	/**
+	 * Main class that runs the set ups and runs the add to a file method
+	 * @param args
+	 */
 	public static void main(String[] args) 
 	{
 		displayProgramSummary();
@@ -29,7 +35,9 @@ public class AnimalRescueCenterProject
 		
 	
 	}
-	
+	/**
+	 * displays a summary of what the program is going to do
+	 */
 	public static void displayProgramSummary()
 	{
 		System.out.println("**************************************");
@@ -42,6 +50,12 @@ public class AnimalRescueCenterProject
 		
 		
 	}
+	/**
+	 * Sets up all the animals by pulling the data from a file and adding to the rescue
+	 * @param fileName
+	 * @param rescue
+	 * @throws FileNotFoundException
+	 */
 	public static void rescueSetUp(String fileName,RescueCenter rescue)throws FileNotFoundException
 	{
 		File AnimalFile = new File(fileName);
@@ -58,6 +72,11 @@ public class AnimalRescueCenterProject
 		}
 		fileScanner.close();
 	}
+	/**
+	 * Runs the analysis of the animals and then prints them to a console AND adds them to a file
+	 * @param rescue
+	 * @throws FileNotFoundException
+	 */
 	public static void runAnalysis(RescueCenter rescue) throws FileNotFoundException
 	{
 		rescue.displayAnimalResults();
@@ -79,6 +98,9 @@ public class AnimalRescueCenterProject
 	
 	
 }
+/**
+ * Class that is used to create the different animals in the rescue
+ */
 class Animal
 {
 	
@@ -86,7 +108,13 @@ class Animal
 	private String species;
 	private double weight;
 	private double dailyFoodAmount;
-	
+	/**
+	 * Method used to create the animals
+	 * @param name
+	 * @param species
+	 * @param weight
+	 * @param dailyFoodAmount
+	 */
 	public Animal(String name, String species, double weight,double dailyFoodAmount)
 	{
 		this.name = name;
@@ -94,29 +122,53 @@ class Animal
 		this.weight = weight;
 		this.dailyFoodAmount = dailyFoodAmount;
 	}
-	
+	/**
+	 * used to assign the name to the animal
+	 * @return the animals name 
+	 */
 	public String getName()
 	{
 		return name;
 	}
+	/**
+	 * used to assign the species of the animal
+	 * @return the animals species
+	 */
 	public String getSpecies()
 	{
 		return species;
 	}
+	/**
+	 * used to assign the weight of the animal
+	 * @return the animals weight
+	 */
 	public double getWeight()
 	{
 		return weight;
 	}
+	/**
+	 * used to assign the animals daily food amount
+	 * @return the animals daily food amount
+	 */
 	public double getDailyFoodAmount()
 	{
 		return dailyFoodAmount;
 	}
-	
+	/**
+	 * used to calculate the weekly food amount of each animal
+	 * @param dailyFoodAmount
+	 * @return the weekly food amount 
+	 */
 	public double CalculateWeeklyFood(double dailyFoodAmount)
 	{
 		double weeklyFood = dailyFoodAmount * 7;
 		return weeklyFood;
 	}
+	/**
+	 * determines the weight category's of the animals
+	 * @param weight
+	 * @return the animals weight category
+	 */
 	public String DetermineWeightCategory(double weight)
 	{
 		String type;
@@ -138,6 +190,9 @@ class Animal
 		}
 		return type;
 	}
+	/**
+	 *  displays the animal analysis
+	 */
 	public void displayAnimalAnalysis()
 	{
 		try 
@@ -156,27 +211,45 @@ class Animal
 	}
 	
 }
-
+/**
+ * Class that creates the animal rescue
+ */
 class RescueCenter
 {
 	private String rescueName;
 	private int animalCount;
 	private Animal[] animals = new Animal[animalCount];
-	
+	/**
+	 * creates the animal rescue its self 
+	 * @param rescueName
+	 * @param maxAnimals
+	 */
 	public RescueCenter(String rescueName,int maxAnimals)
 	{
 		this.rescueName = rescueName;
 		this.animalCount = 0;
 		animals = new Animal[maxAnimals];
 	}
+	/**
+	 * used to assign the rescue name 
+	 * @return the rescues name 
+	 */
 	public String getRescueName()
 	{
 		return rescueName;
 	}
+	/**
+	 * used to assign the animal count
+	 * @return the animal count 
+	 */
 	public int getAnimalCount()
 	{
 		return animalCount;
 	}
+	/**
+	 * used to add an animal to the animal rescue
+	 * @param animal
+	 */
 	public void addAnimal(Animal animal)
 	{
 		if(animalCount < animals.length)
@@ -189,6 +262,9 @@ class RescueCenter
 			System.out.println("Rescue center is full");
 		}
 	}
+	/**
+	 * displays the animals summary 
+	 */
 	public void displayAnimalResults()
 	{
 		try {
@@ -207,7 +283,10 @@ class RescueCenter
 
 		}
 	}
-	
+	/**
+	 * used to calculate the total weekly food of all animals
+	 * @return the total weekly food amount
+	 */
 	public double calculateTotalWeeklyFood()
 	{
 		double TotalWeeklyFood = 0;
@@ -218,6 +297,10 @@ class RescueCenter
 		}
 		return TotalWeeklyFood;
 	}
+	/**
+	 * used to calculate the average daily food of all animals
+	 * @return the average daily food
+	 */
 	public double calculateAverageDailyFood()
 	{
 		double TotalDailyFood = 0;
@@ -228,6 +311,10 @@ class RescueCenter
 		double DailyAverage = TotalDailyFood / animalCount;
 		return DailyAverage;
 	}
+	/**
+	 * used to display the animals at or above the average daily food amount 
+	 * @param average
+	 */
 	public void displayAnimalsAtOrAboveAverageDailyFood(double average)
 	{	
 		System.out.println("Animals at or above average");
@@ -240,6 +327,11 @@ class RescueCenter
 			}
 		}
 	}
+	/**
+	 * used to write all animal summaries to a file 
+	 * @param fileName
+	 * @throws FileNotFoundException
+	 */
 	public void writeAnimalsToFile(String fileName) throws FileNotFoundException
 	{
 		PrintWriter output = new PrintWriter(fileName);
