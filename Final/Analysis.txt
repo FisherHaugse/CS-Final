@@ -1,0 +1,7 @@
+Analysis
+Total number of animals: 4
+Total weekly food: 36.400000000000006
+Average daily food amount: 1.2999999999999998
+Animals at or above the average daily food amount 
+Luna: 1.50 cups 
+Rex: 3.00 cups 

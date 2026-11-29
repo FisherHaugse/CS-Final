@@ -8,34 +8,39 @@ public class AnimalRescueCenterProject
 {
 	public static void main(String[] args) 
 	{
-		
+		displayProgramSummary();
 		try 
 		{
 			RescueCenter rescueCenter = new RescueCenter("name", 12);
 			rescueSetUp("data.txt",rescueCenter);
 			rescueCenter.writeAnimalsToFile("Animals.txt");
 			runAnalysis(rescueCenter);
-			Scanner animalscanner = new Scanner(new File("Animals.txt"));
-			Scanner analysisscanner = new Scanner(new File("Analysis.txt"));
-			while(animalscanner.hasNextLine())
-			{
-				System.out.println(animalscanner.nextLine());
-
-			}
-			while(analysisscanner.hasNextLine())
-			{
-				System.out.println(analysisscanner.nextLine());
-			}
-		} 
+			
+			rescueCenter.displayAnimalResults();
+					} 
 		catch (FileNotFoundException e) 
 		{
 			System.out.println("Could not find the file.");
 		}
 		
+		Animal animals = new Animal("","",0.0,0.0);
+		animals.displayAnimalAnalysis();
+		System.out.println("results written to files");
+		System.out.println("Animals: \"C:\\GitHubRepos\\CS Final\\Final\\Animals.txt\"");
+		System.out.println("Analysis: \"C:\\GitHubRepos\\CS Final\\Final\\Analysis.txt\"");
+	
+	}
+	
+	public static void displayProgramSummary()
+	{
+		System.out.printf("**************************************\r\n"
+				+ "Reads animal information from a text file\r\n"
+				+ "Displays each animal's weight category and weekly food\r\n"
+				+ "Calculates average daily and total weekly food\r\n"
+				+ "Writes rescue information and analysis to a file\r\n"
+				+ "");
 		
 		
-	
-	
 	}
 	public static void rescueSetUp(String fileName,RescueCenter rescue)throws FileNotFoundException
 	{
@@ -60,7 +65,7 @@ public class AnimalRescueCenterProject
 		output.println("Total number of animals: " + rescue.getAnimalCount());
 		output.println("Total weekly food: " + rescue.calculateTotalWeeklyFood());
 		output.println("Average daily food amount: " + rescue.calculateAverageDailyFood());
-		output.println("");
+		output.println("Animals at or above the average daily food amount ");
 		Scanner fileScanner = new Scanner(new File("data.txt"));
 		while(fileScanner.hasNext())
 		{
@@ -75,7 +80,8 @@ public class AnimalRescueCenterProject
 				output.printf("%s: %.2f cups \n", name, dailyFoodAmount);
 			}
 		}
-		
+		output.close();
+		fileScanner.close();
 	}
 	
 	
@@ -142,8 +148,21 @@ class Animal
 	}
 	public void displayAnimalAnalysis()
 	{
-		
+		try 
+	{
+		Scanner analysisscanner = new Scanner(new File("Analysis.txt"));
+		while(analysisscanner.hasNextLine())
+		{
+			System.out.println(analysisscanner.nextLine());
+		}
+	} 
+	catch(FileNotFoundException e)
+	{
+		System.out.println("Could not find the file.");
+
 	}
+	}
+	
 }
 
 class RescueCenter
@@ -180,7 +199,21 @@ class RescueCenter
 	}
 	public void displayAnimalResults()
 	{
-		
+		try {
+			Scanner animalscanner = new Scanner(new File("Animals.txt"));
+			while(animalscanner.hasNextLine())
+			{
+				System.out.println(animalscanner.nextLine());
+
+			}
+			
+			
+		} 
+		catch(FileNotFoundException e)
+		{
+			System.out.println("Could not find the file.");
+
+		}
 	}
 	
 	public double calculateTotalWeeklyFood()
