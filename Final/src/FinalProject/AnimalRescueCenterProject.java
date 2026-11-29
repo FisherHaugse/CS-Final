@@ -9,14 +9,23 @@ public class AnimalRescueCenterProject
 	public static void main(String[] args) 
 	{
 		
-		
 		try 
 		{
 			RescueCenter rescueCenter = new RescueCenter("name", 12);
 			rescueSetUp("data.txt",rescueCenter);
 			rescueCenter.writeAnimalsToFile("Animals.txt");
 			runAnalysis(rescueCenter);
-			
+			Scanner animalscanner = new Scanner(new File("Animals.txt"));
+			Scanner analysisscanner = new Scanner(new File("Analysis.txt"));
+			while(animalscanner.hasNextLine())
+			{
+				System.out.println(animalscanner.nextLine());
+
+			}
+			while(analysisscanner.hasNextLine())
+			{
+				System.out.println(analysisscanner.nextLine());
+			}
 		} 
 		catch (FileNotFoundException e) 
 		{
@@ -39,6 +48,7 @@ public class AnimalRescueCenterProject
 			double weight = fileScanner.nextDouble();
 			double dailyFoodAmount = fileScanner.nextDouble();
 			Animal animal = new Animal(name,species,weight,dailyFoodAmount);
+			//System.out.println(animal.getName());
 			rescue.addAnimal(animal);
 		}
 		fileScanner.close();
@@ -210,6 +220,10 @@ class RescueCenter
 		PrintWriter output = new PrintWriter(fileName);
 		output.println("===================" + rescueName + "===================");
 		output.println("");
+		output.println("Rescue name: " + rescueName);
+		output.println("Max number of animals: " + animals.length);
+		output.println("Current number of animals: " + animalCount);
+		output.println("");
 		for(int i = 0; i < animalCount; i++)
 		{
 		output.println("Name: "+ animals[i].getName());
@@ -218,6 +232,7 @@ class RescueCenter
 		output.println("Weight Catagory: "+ animals[i].DetermineWeightCategory(animals[i].getWeight()));
 		output.println("Daily Food Amount: "+ animals[i].getDailyFoodAmount());
 		output.println("Weekly Food Amount: " + animals[i].getDailyFoodAmount() * 7);
+		output.println("-----------------------------");
 		}
 		output.close();
 	}
